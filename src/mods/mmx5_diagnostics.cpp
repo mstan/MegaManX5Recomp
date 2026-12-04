@@ -14,6 +14,7 @@ extern "C" {
 #include "mmx5_coop_internal.h"
 }
 #include "mmx5_diagnostics.h"
+#include "psx_path_utf8.h"
 #include "mmx5_diagnostic_paths.h"
 #include "mmx5_diagnostic_writer.h"
 #include <array>
@@ -274,10 +275,10 @@ void begin() {
                 if(!out)throw std::runtime_error("cannot mark absent card");
             }
         }
-        recording_location("Recording: "+std::filesystem::absolute(folder).make_preferred().u8string()+
+        recording_location("Recording: "+psx_path::utf8(std::filesystem::absolute(folder).make_preferred())+
             "\nAfter reproducing the bug, quit normally and zip this entire session folder."
             "\nIt includes starting game saves; do not include the game disc or BIOS.");
-        fprintf(stderr,"mmx5.diagnostics: recording %s\n",folder.u8string().c_str());
+        fprintf(stderr,"mmx5.diagnostics: recording %s\n",psx_path::utf8(folder).c_str());
         fflush(stderr);
         pending_baseline.clear();
     }catch(const std::exception& error) {

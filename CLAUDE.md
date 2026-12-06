@@ -16,7 +16,7 @@ This project inherits, in order:
    evidence, not authority; first-divergence; no guessing). Enhancement layer:
    `F:/Projects/recomp-template/ENHANCEMENTS.md` (default = byte-identical with
    the option off).
-2. The framework rules at `psxrecomp-v4/AGENTS.md` and `psxrecomp-v4/CLAUDE.md`.
+2. The framework rules at `psxrecomp/AGENTS.md` and `psxrecomp/CLAUDE.md`.
    The submodule is an independent checkout. Current owner policy selects the
    host-native BIOS executive for all builds; older BIOS-first instructions
    do not authorize firmware fallback. Fix the framework/runtime/config and
@@ -33,7 +33,7 @@ This project inherits, in order:
   not be committed. See `.gitignore`.
 - Tracked: `game.toml`, `seeds/`, `annotations/`, `ghidra/instructions.txt`,
   `ghidra/scripts/`, `ghidra/annotations/`, `CMakeLists.txt`, `tools/`, docs.
-- Codegen/runtime fixes belong in the framework (`psxrecomp-v4/`) or in
+- Codegen/runtime fixes belong in the framework (`psxrecomp/`) or in
   per-game `game.toml` config — never in `generated/*.c`. A fix that only this
   game needs is a smell; prefer a class fix that the next title inherits.
 - After every run, resolve all dispatch misses before any other debugging.

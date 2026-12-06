@@ -1,4 +1,4 @@
-Mega Man X5 0.1.0
+Mega Man X5 @VERSION@
 
 Launch MegaManX5Recomp on Windows, or the AppImage on Linux, and choose your
 legally owned Mega Man X5 disc when prompted. No game disc or retail BIOS

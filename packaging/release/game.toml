@@ -11,7 +11,7 @@ stack_base = "0x801FFFF0"
 
 [recompiler]
 seeds = "seeds/ghidra_funcs.txt"
-out_dir = "generated"
+out_dir = "build/generated/game"
 
 [runtime]
 debug_port = 0

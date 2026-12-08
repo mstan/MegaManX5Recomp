@@ -1,0 +1,51 @@
+["title"]
+"executable" = "MegaManX5Recomp"
+"window_title" = "Mega Man X5"
+"diagnostics_id" = "mmx5.diagnostics"
+"cover" = "recomp/launcher/boxart.tga"
+"widescreen_mod" = "mmx5.enhancement.widescreen"
+
+["build"]
+"netplay" = true
+"hook_globs" = ["src/mods/*.c", "src/mods/*.cpp"]
+"session_resources" = true
+"diagnostics_custom" = true
+"diagnostics_recording_feature" = "inputs"
+"build_manifest" = true
+"native_idle_wait_sites" = ["0x80062FE8", "0x80063030"]
+"exclude_hook_sources" = ["src/mods/mmx5_resident.cpp", "src/mods/mmx5_resident_reference.c"]
+"definitions" = ["MMX5_DIAGNOSTIC_RELEASE_VERSION=\"@VERSION@\""]
+"excluded_builtin_mods" = []
+"hook_sources" = ["src/mmx5_build_manifest.c"]
+"manifest_consumers" = ["src/mmx5_build_manifest.c"]
+
+[["build"."contracts"]]
+"macro" = "MMX5_COOP_NETPLAY_COMPATIBILITY"
+"files" = ["game.toml", "mods/preloaded/packages/mmx5.enhancement.skip-alia/1.0.0/manifest.toml", "mods/preloaded/packages/mmx5.cheat.ultimate-armor/1.0.0/manifest.toml", "mods/preloaded/packages/mmx5.cheat.black-zero/1.0.0/manifest.toml", "mods/preloaded/packages/mmx5.coop/0.0.1/manifest.toml", "@ENGINE@/runtime/src/mod_netplay.c", "@ENGINE@/runtime/include/mod_netplay.h", "@ENGINE@/runtime/src/mod_runtime.cpp", "@ENGINE@/runtime/src/mod_texture_banks.c", "@ENGINE@/runtime/include/mod_plugins.h", "@ENGINE@/runtime/src/psx_cycles.c", "@ENGINE@/runtime/src/gpu.c", "@ENGINE@/runtime/src/render_pass.c", "@ENGINE@/runtime/include/psx_cycle_freeze.h", "@ENGINE@/runtime/include/mod_capcom_bg2d.h", "@ENGINE@/runtime/include/mod_visible_placements.h", "@ENGINE@/runtime/src/main.cpp", "@ENGINE@/runtime/include/mod_runtime.h", "@ENGINE@/external/shared-cores/recomp-diagnostics-core/include/recomp_diagnostics/native_input_writer.hpp"]
+"globs" = ["src/mods/mmx5_coop_*", "src/mods/mmx5_diagnostic*", "src/mods/mmx5_alia*", "src/mods/mmx5_widescreen*"]
+"prefix" = "mmx5-coop-delay-v1\nqualification-cheats=OFF\n"
+"length" = 40
+"value_prefix" = "mmx5-coop-delay-v1:"
+
+[["build"."contracts"]]
+"macro" = "MMX5_DIAGNOSTIC_BUILD_ID"
+"files" = ["game.toml", "mods/preloaded/packages/mmx5.enhancement.skip-alia/1.0.0/manifest.toml", "mods/preloaded/packages/mmx5.cheat.ultimate-armor/1.0.0/manifest.toml", "mods/preloaded/packages/mmx5.cheat.black-zero/1.0.0/manifest.toml", "mods/preloaded/packages/mmx5.coop/0.0.1/manifest.toml", "@ENGINE@/runtime/src/mod_netplay.c", "@ENGINE@/runtime/include/mod_netplay.h", "@ENGINE@/runtime/src/mod_runtime.cpp", "@ENGINE@/runtime/src/mod_texture_banks.c", "@ENGINE@/runtime/include/mod_plugins.h", "@ENGINE@/runtime/src/psx_cycles.c", "@ENGINE@/runtime/src/gpu.c", "@ENGINE@/runtime/src/render_pass.c", "@ENGINE@/runtime/include/psx_cycle_freeze.h", "@ENGINE@/runtime/include/mod_capcom_bg2d.h", "@ENGINE@/runtime/include/mod_visible_placements.h", "@ENGINE@/runtime/src/main.cpp", "@ENGINE@/runtime/include/mod_runtime.h", "@ENGINE@/external/shared-cores/recomp-diagnostics-core/include/recomp_diagnostics/native_input_writer.hpp"]
+"globs" = ["src/mods/mmx5_coop_*", "src/mods/mmx5_diagnostic*", "src/mods/mmx5_alia*", "src/mods/mmx5_widescreen*"]
+"prefix" = "mmx5-coop-delay-v1\nqualification-cheats=OFF\n"
+"length" = 40
+"value_prefix" = "mmx5-coop-delay-v1:"
+
+[["build"."contracts"]]
+"macro" = "MMX5_STARTUP_BUILD_ID"
+"files" = ["game.toml", "mods/preloaded/packages/mmx5.enhancement.skip-alia/1.0.0/manifest.toml", "mods/preloaded/packages/mmx5.cheat.ultimate-armor/1.0.0/manifest.toml", "mods/preloaded/packages/mmx5.cheat.black-zero/1.0.0/manifest.toml", "mods/preloaded/packages/mmx5.coop/0.0.1/manifest.toml", "@ENGINE@/runtime/src/mod_netplay.c", "@ENGINE@/runtime/include/mod_netplay.h", "@ENGINE@/runtime/src/mod_runtime.cpp", "@ENGINE@/runtime/src/mod_texture_banks.c", "@ENGINE@/runtime/include/mod_plugins.h", "@ENGINE@/runtime/src/psx_cycles.c", "@ENGINE@/runtime/src/gpu.c", "@ENGINE@/runtime/src/render_pass.c", "@ENGINE@/runtime/include/psx_cycle_freeze.h", "@ENGINE@/runtime/include/mod_capcom_bg2d.h", "@ENGINE@/runtime/include/mod_visible_placements.h", "@ENGINE@/runtime/src/main.cpp", "@ENGINE@/runtime/include/mod_runtime.h", "@ENGINE@/external/shared-cores/recomp-diagnostics-core/include/recomp_diagnostics/native_input_writer.hpp"]
+"globs" = ["src/mods/mmx5_coop_*", "src/mods/mmx5_diagnostic*", "src/mods/mmx5_alia*", "src/mods/mmx5_widescreen*"]
+"prefix" = "mmx5-coop-delay-v1\nqualification-cheats=OFF\n"
+"length" = 40
+"value_prefix" = "mmx5-coop-delay-v1:"
+
+[["build"."implementations"]]
+"name" = "resident-loading"
+"contract" = "slus01334-archive-callback-v1"
+"hle_sources" = ["src/mods/mmx5_resident.cpp"]
+"lle_sources" = ["src/mods/mmx5_resident_reference.c"]
+"contract_files" = ["src/mods/mmx5_resident_catalog.h", "psxrecomp/runtime/include/mod_resident_sector.hpp"]

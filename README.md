@@ -88,8 +88,8 @@ Git submodules; initialize them with `git submodule update --init --recursive`.
 Windows builds use MSYS2/MinGW, CMake 3.20 or later and Python 3.11 or later. Supply your own
 verified USA disc as described in [DISC.md](DISC.md).
 
-Regenerate the game sources with `tools/regen.ps1`, then configure and build with
-CMake. `tools/package_release.ps1 --channel public --platform windows` runs the
+Shared developer entry: `python psxrecomp/tools/title.py build --project-root . --mode release --disc ORIGINAL.cue --bios ORIGINAL_SCPH1001.BIN`.
+Shared developer entry: `python psxrecomp/tools/package_title_release.py package --root . --channel public --bios ORIGINAL_SCPH1001.BIN`.
 shared release packager. Use `--channel playtest` for a private playtest package,
 and `--platform linux` for an AppImage (WSL is supported on Windows). Both
 channels keep recording enabled and the optional input display disabled on a

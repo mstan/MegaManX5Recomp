@@ -25,7 +25,7 @@
   },
   "saves": ["{data}/saves", "{install}/saves"],
   "folders": {
-    "logs": [{ "path": "{data}/saves/diagnostics" }],
+    "logs": [{ "path": "{data}/diagnostics" }],
     "mods": [
       { "path": "{install}/mods", "if": "{install}/MegaManX5Recomp.exe" },
       { "path": "{data}/mods" }

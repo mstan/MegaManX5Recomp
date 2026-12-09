@@ -63,7 +63,7 @@ struct StartupLog {
         path.clear();
         try {
             application=root?std::filesystem::u8path(root):mmx5_diagnostic_application_directory();
-            auto directory=application/"saves"/"diagnostics";
+            auto directory=mmx5_diagnostic_directory(application);
             std::filesystem::create_directories(directory);
             auto stamp=std::chrono::duration_cast<std::chrono::microseconds>(
                 std::chrono::system_clock::now().time_since_epoch()).count();

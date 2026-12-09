@@ -223,7 +223,7 @@ void begin() {
         if(!cleanup_registered)throw std::runtime_error("cannot register diagnostic shutdown");
         auto stamp=std::chrono::duration_cast<std::chrono::microseconds>(
             std::chrono::system_clock::now().time_since_epoch()).count();
-        auto folder=application_directory()/"saves"/"diagnostics"/("session-"+std::to_string(stamp));
+        auto folder=mmx5_diagnostic_directory(application_directory())/("session-"+std::to_string(stamp));
         if(!std::filesystem::create_directories(folder))throw std::runtime_error("session directory unavailable");
         recording.open(folder/"inputs.csv",std::string("# mmx5-input-v2\n# execution ")+PSX_EXECUTION_ID+
             "\n# plan "+plan_identity()+"\n# build " MMX5_DIAGNOSTIC_BUILD_ID "\n",folder/"mode-changes.csv");

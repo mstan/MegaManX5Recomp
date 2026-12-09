@@ -1,0 +1,41 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Mega Man X5 Recompiled",
+  "repo": "mstan/MegaManX5Recomp",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Your Mega Man X5 disc image of the USA release (SLUS-01334): pick the .cue file with its .bin beside it, or a .chd.",
+      "help": "OpenBIOS is included, so no console BIOS is needed.",
+      "formats": [{ "type": "file", "extensions": ["cue", "bin", "chd"] }],
+      "check": { "ids": ["SLUS-01334"] },
+      "dumps": [{ "name": "USA", "size": 582954960, "crc32": "0d0ce609" }]
+    }
+  ],
+  "start": {
+    "program": ["MegaManX5Recomp.exe", "MegaManX5Recomp-linux-x86_64.AppImage"],
+    "args": ["--disc", "{input:game}"],
+    "env": {
+      "MMX5_RECOMP_DATA_DIR": "{data}",
+      "PSX_RESIDENT_CACHE": "{data}/cache",
+      "XDG_CACHE_HOME": "{data}/cache",
+      "PSXRECOMP_KEYBOARD_PROFILES_DIR": "{data}/keyboard-profiles"
+    }
+  },
+  "saves": ["{data}/saves", "{install}/saves"],
+  "folders": {
+    "logs": [{ "path": "{data}/saves/diagnostics" }],
+    "mods": [
+      { "path": "{install}/mods", "if": "{install}/MegaManX5Recomp.exe" },
+      { "path": "{data}/mods" }
+    ]
+  },
+  "actions": [
+    { "id": "mods", "label": "Open Mods Folder", "open": "mods" }
+  ],
+  "system": {
+    "windows": { "version": "10" },
+    "linux": { "glibc": "2.39" }
+  }
+}

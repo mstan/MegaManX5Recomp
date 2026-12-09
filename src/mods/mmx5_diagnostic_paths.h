@@ -14,6 +14,13 @@
 #endif
 
 inline std::filesystem::path mmx5_diagnostic_application_directory() {
+    /* RecompLauncher passes the game's own data folder. Without it the
+     * diagnostics stay beside the program, as before. */
+    const char *launcher_data=std::getenv("RECOMPLAUNCHER_DATA");
+    if(launcher_data && launcher_data[0]) {
+        auto path=std::filesystem::u8path(launcher_data);
+        if(path.is_absolute())return path;
+    }
 #ifdef _WIN32
     std::array<wchar_t,32768> path{};
     DWORD n=GetModuleFileNameW(nullptr,path.data(),(DWORD)path.size());

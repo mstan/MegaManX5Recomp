@@ -11,6 +11,8 @@ and polished stage and boss transitions.
 Download the [latest release](https://github.com/mstan/MegaManX5Recomp/releases/latest).
 You need your own **Mega Man X5 (USA, SLUS-01334)** disc image. OpenBIOS is included.
 
+<a href="https://recomplauncher.com/game/megamanx5recomp"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
+
 ![X and Zero together on Grizzly Slash's train](docs/images/co-op/20261022-89e80004-paired-gameplay.png)
 
 ## Get started

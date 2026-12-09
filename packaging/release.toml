@@ -33,6 +33,7 @@ files = [
   "README.md",
   "LICENSE", "PERMISSIONS.md",
   "RELEASE_NOTES.md",
+  "recomplauncher.json",
   "docs/AOT_OVERLAYS.md",
   "docs/COOP_GUIDE.md",
   {from = "packaging/release/input.ini", to = "input.ini"},

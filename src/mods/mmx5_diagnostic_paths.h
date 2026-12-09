@@ -13,7 +13,21 @@
 #include <windows.h>
 #endif
 
+/* RecompLauncher passes the game's own data folder. Empty without it. */
+inline std::filesystem::path mmx5_diagnostic_launcher_data() {
+    const char *launcher_data=std::getenv("RECOMPLAUNCHER_DATA");
+    if(launcher_data && launcher_data[0]) {
+        auto path=std::filesystem::u8path(launcher_data);
+        if(path.is_absolute())return path;
+    }
+    return {};
+}
+
 inline std::filesystem::path mmx5_diagnostic_application_directory() {
+    /* Without RecompLauncher the diagnostics stay beside the program, as
+     * before. */
+    auto launcher_data=mmx5_diagnostic_launcher_data();
+    if(!launcher_data.empty())return launcher_data;
 #ifdef _WIN32
     std::array<wchar_t,32768> path{};
     DWORD n=GetModuleFileNameW(nullptr,path.data(),(DWORD)path.size());
@@ -30,4 +44,12 @@ inline std::filesystem::path mmx5_diagnostic_application_directory() {
     }
     return std::filesystem::read_symlink("/proc/self/exe").parent_path();
 #endif
+}
+
+/* RecompLauncher backs up and syncs {data}/saves, so its logs go beside saves
+ * rather than inside. Every other root keeps saves/diagnostics. */
+inline std::filesystem::path mmx5_diagnostic_directory(const std::filesystem::path& application) {
+    auto launcher_data=mmx5_diagnostic_launcher_data();
+    if(!launcher_data.empty() && application==launcher_data)return application/"diagnostics";
+    return application/"saves"/"diagnostics";
 }
